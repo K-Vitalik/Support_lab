@@ -13,6 +13,7 @@ import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.io.File;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.logging.Logger;
 
@@ -24,6 +25,7 @@ public class MainFrame extends JFrame {
     private final JTextArea resultArea;
     private final ChartPanel chartPanel;
     private final Logger logger = LoggerUtil.getLogger();
+
     private final CsvService csvService = new CsvService();
     private final ForecastService forecastService = new ForecastService();
     private final ReportService reportService = new ReportService();
@@ -43,9 +45,11 @@ public class MainFrame extends JFrame {
 
         JPanel inputPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
         inputPanel.setBorder(BorderFactory.createTitledBorder("Введення даних"));
+
         inputPanel.add(new JLabel("Період:"));
         periodField = new JTextField(10);
         inputPanel.add(periodField);
+
         inputPanel.add(new JLabel("Витрати:"));
         costField = new JTextField(10);
         inputPanel.add(costField);
@@ -53,23 +57,27 @@ public class MainFrame extends JFrame {
         JButton addButton = new JButton("Додати");
         JButton loadButton = new JButton("Завантажити CSV");
         JButton saveCsvButton = new JButton("Зберегти CSV");
+
         inputPanel.add(addButton);
         inputPanel.add(loadButton);
         inputPanel.add(saveCsvButton);
+
         topPanel.add(inputPanel);
 
         JPanel actionPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
         actionPanel.setBorder(BorderFactory.createTitledBorder("Операції"));
+
         JButton trainButton = new JButton("Навчити модель");
         JButton reportButton = new JButton("Зберегти звіт");
         JButton clearButton = new JButton("Очистити");
         JButton demoButton = new JButton("Заповнити прикладом");
+
         actionPanel.add(trainButton);
         actionPanel.add(reportButton);
         actionPanel.add(clearButton);
         actionPanel.add(demoButton);
-        topPanel.add(actionPanel);
 
+        topPanel.add(actionPanel);
         add(topPanel, BorderLayout.NORTH);
 
         tableModel = new DefaultTableModel(new Object[]{"Період", "Витрати"}, 0);
@@ -84,11 +92,10 @@ public class MainFrame extends JFrame {
         centerSplit.setDividerLocation(400);
         add(centerSplit, BorderLayout.CENTER);
 
-        resultArea = new JTextArea(8, 20);
+        resultArea = new JTextArea();
         resultArea.setEditable(false);
-        JScrollPane resultScroll = new JScrollPane(resultArea);
-        resultScroll.setBorder(BorderFactory.createTitledBorder("Результати"));
-        add(resultScroll, BorderLayout.SOUTH);
+        resultArea.setBorder(BorderFactory.createTitledBorder("Результати"));
+        add(new JScrollPane(resultArea), BorderLayout.SOUTH);
 
         addButton.addActionListener(e -> addRecord());
         loadButton.addActionListener(e -> loadCsv());
@@ -97,6 +104,8 @@ public class MainFrame extends JFrame {
         reportButton.addActionListener(e -> saveReport());
         clearButton.addActionListener(e -> clearAll());
         demoButton.addActionListener(e -> fillDemoData());
+
+        logger.info("Головне вікно відкрито");
     }
 
     private void addRecord() {
@@ -104,7 +113,20 @@ public class MainFrame extends JFrame {
         String costText = costField.getText().trim();
 
         if (period.isEmpty()) {
+            logger.warning("Поле періоду порожнє");
             showError("Введіть період.");
+            return;
+        }
+
+        if (!period.matches("^Q[1-4]\\s\\d{4}$")) {
+            logger.warning("Некоректний формат періоду: " + period);
+            showError("Некоректний формат періоду. Приклад: Q1 2024");
+            return;
+        }
+
+        if (costText.isEmpty()) {
+            logger.warning("Поле витрат порожнє");
+            showError("Введіть витрати.");
             return;
         }
 
@@ -112,19 +134,24 @@ public class MainFrame extends JFrame {
         try {
             cost = Double.parseDouble(costText);
             if (cost < 0) {
+                logger.warning("Введено від’ємне значення витрат: " + costText);
                 showError("Витрати не можуть бути від’ємними.");
                 return;
             }
         } catch (NumberFormatException e) {
+            logger.warning("Некоректне числове значення витрат: " + costText);
             showError("Введіть коректне числове значення витрат.");
             return;
         }
 
         CostRecord record = new CostRecord(period, cost);
         records.add(record);
-        tableModel.addRow(new Object[]{period, cost});
+        sortRecords();
+        refreshTable();
+
         periodField.setText("");
         costField.setText("");
+
         logger.info("Додано запис: " + period + ", " + cost);
     }
 
@@ -136,11 +163,13 @@ public class MainFrame extends JFrame {
             try {
                 List<CostRecord> loaded = csvService.loadFromCsv(chooser.getSelectedFile());
                 clearAll();
-                for (CostRecord record : loaded) {
-                    records.add(record);
-                    tableModel.addRow(new Object[]{record.getPeriod(), record.getCost()});
-                }
+
+                records.addAll(loaded);
+                sortRecords();
+                refreshTable();
+
                 logger.info("CSV завантажено: " + chooser.getSelectedFile().getAbsolutePath());
+                JOptionPane.showMessageDialog(this, "CSV успішно завантажено.");
             } catch (Exception e) {
                 logger.severe("Помилка завантаження CSV: " + e.getMessage());
                 showError("Не вдалося завантажити CSV.");
@@ -154,6 +183,7 @@ public class MainFrame extends JFrame {
 
         if (result == JFileChooser.APPROVE_OPTION) {
             try {
+                sortRecords();
                 csvService.saveToCsv(chooser.getSelectedFile(), records);
                 logger.info("CSV збережено: " + chooser.getSelectedFile().getAbsolutePath());
                 JOptionPane.showMessageDialog(this, "CSV успішно збережено.");
@@ -166,7 +196,11 @@ public class MainFrame extends JFrame {
 
     private void trainModel() {
         try {
+            sortRecords();
+            refreshTable();
+
             lastResult = forecastService.trainAndPredict(records);
+
             resultArea.setText("");
             resultArea.append("Результати моделі:\n");
             resultArea.append(String.format("MAE: %.4f%n", lastResult.getMae()));
@@ -174,7 +208,9 @@ public class MainFrame extends JFrame {
             resultArea.append(String.format("RMSE: %.4f%n", lastResult.getRmse()));
             resultArea.append(String.format("R²: %.4f%n", lastResult.getR2()));
             resultArea.append(String.format("Прогноз витрат на наступний квартал: %.2f%n", lastResult.getPrediction()));
+
             chartPanel.setData(records, lastResult.getPredictedValues(), lastResult.getPrediction());
+
             logger.info("Модель успішно навчена");
         } catch (Exception e) {
             logger.severe("Помилка навчання моделі: " + e.getMessage());
@@ -184,11 +220,15 @@ public class MainFrame extends JFrame {
 
     private void saveReport() {
         if (lastResult == null) {
+            logger.warning("Спроба зберегти звіт без навченої моделі");
             showError("Спочатку навчіть модель.");
             return;
         }
 
         try {
+            sortRecords();
+            refreshTable();
+
             File reportFile = new File(configService.get("default.report.path"));
             reportService.saveReport(reportFile, records, lastResult);
             logger.info("Звіт збережено: " + reportFile.getAbsolutePath());
@@ -210,16 +250,28 @@ public class MainFrame extends JFrame {
 
     private void fillDemoData() {
         clearAll();
-        addDemo("Q1 2024", 12000);
-        addDemo("Q2 2024", 14500);
-        addDemo("Q3 2024", 16000);
-        addDemo("Q4 2024", 18500);
-        addDemo("Q1 2025", 21000);
+        records.add(new CostRecord("Q1 2024", 12000));
+        records.add(new CostRecord("Q2 2024", 14500));
+        records.add(new CostRecord("Q3 2024", 16000));
+        records.add(new CostRecord("Q4 2024", 18500));
+        records.add(new CostRecord("Q1 2025", 21000));
+        sortRecords();
+        refreshTable();
+        logger.info("Додано демонстраційні дані");
     }
 
-    private void addDemo(String period, double cost) {
-        records.add(new CostRecord(period, cost));
-        tableModel.addRow(new Object[]{period, cost});
+    private void sortRecords() {
+        records.sort(
+                Comparator.comparingInt(CostRecord::getYear)
+                        .thenComparingInt(CostRecord::getQuarter)
+        );
+    }
+
+    private void refreshTable() {
+        tableModel.setRowCount(0);
+        for (CostRecord record : records) {
+            tableModel.addRow(new Object[]{record.getPeriod(), record.getCost()});
+        }
     }
 
     private void showError(String message) {

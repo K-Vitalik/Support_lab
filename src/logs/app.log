@@ -46,3 +46,99 @@ INFO: Додано запис: 24-25, 1.4323525E7
 INFO: Модель успішно навчена
 бер. 31, 2026 9:10:44 ПП Main lambda$main$0
 INFO: Програму запущено
+бер. 31, 2026 10:28:21 ПП ui.MainFrame addRecord
+INFO: Додано запис: 1, 2.0
+бер. 31, 2026 10:28:24 ПП ui.MainFrame trainModel
+SEVERE: Помилка навчання моделі: Для навчання моделі потрібно щонайменше 3 записи.
+бер. 31, 2026 10:32:48 ПП ui.MainFrame clearAll
+INFO: Дані очищено
+бер. 31, 2026 10:32:59 ПП ui.MainFrame addRecord
+INFO: Додано запис: 23, 10000.0
+бер. 31, 2026 10:33:09 ПП ui.MainFrame addRecord
+INFO: Додано запис: 24, 546456.0
+бер. 31, 2026 10:33:24 ПП ui.MainFrame addRecord
+INFO: Додано запис: 25, 3453663.0
+бер. 31, 2026 10:33:31 ПП ui.MainFrame addRecord
+INFO: Додано запис: 21, 535435.0
+бер. 31, 2026 10:33:40 ПП ui.MainFrame addRecord
+INFO: Додано запис: 22, 2.434536435E9
+бер. 31, 2026 10:34:01 ПП ui.MainFrame loadCsv
+SEVERE: Помилка завантаження CSV: C:\Users\vital\Desktop\тести (The system cannot find the file specified)
+бер. 31, 2026 10:35:17 ПП ui.MainFrame saveCsv
+INFO: CSV збережено: C:\Users\vital\Desktop\тести
+бер. 31, 2026 10:35:30 ПП ui.MainFrame trainModel
+INFO: Модель успішно навчена
+бер. 31, 2026 10:35:37 ПП ui.MainFrame clearAll
+INFO: Дані очищено
+бер. 31, 2026 10:36:19 ПП ui.MainFrame clearAll
+INFO: Дані очищено
+бер. 31, 2026 10:36:19 ПП ui.MainFrame loadCsv
+INFO: CSV завантажено: C:\Users\vital\Desktop\тести
+бер. 31, 2026 10:36:22 ПП ui.MainFrame clearAll
+INFO: Дані очищено
+бер. 31, 2026 10:36:35 ПП ui.MainFrame clearAll
+INFO: Дані очищено
+бер. 31, 2026 10:36:35 ПП ui.MainFrame loadCsv
+INFO: CSV завантажено: C:\Users\vital\Desktop\тести
+бер. 31, 2026 10:37:42 ПП ui.MainFrame addRecord
+INFO: Додано запис: 26, 9.9999999999E10
+бер. 31, 2026 10:37:44 ПП ui.MainFrame trainModel
+INFO: Модель успішно навчена
+бер. 31, 2026 10:38:10 ПП ui.MainFrame clearAll
+INFO: Дані очищено
+бер. 31, 2026 10:38:10 ПП ui.MainFrame loadCsv
+INFO: CSV завантажено: C:\Users\vital\Desktop\тести
+бер. 31, 2026 10:39:01 ПП ui.MainFrame addRecord
+INFO: Додано запис: ипиа, 35353.0
+бер. 31, 2026 10:40:13 ПП ui.MainFrame clearAll
+INFO: Дані очищено
+бер. 31, 2026 10:40:26 ПП ui.MainFrame addRecord
+INFO: Додано запис: січень 25, 123.0
+бер. 31, 2026 10:40:42 ПП ui.MainFrame addRecord
+INFO: Додано запис: березеннь 25, 445.0
+бер. 31, 2026 10:40:59 ПП ui.MainFrame addRecord
+INFO: Додано запис: лютий 25, 4342.0
+бер. 31, 2026 10:41:00 ПП ui.MainFrame trainModel
+INFO: Модель успішно навчена
+бер. 31, 2026 10:41:47 ПП ui.MainFrame clearAll
+INFO: Дані очищено
+бер. 31, 2026 10:41:48 ПП ui.MainFrame addRecord
+INFO: Додано запис: 28.02.25, 3543.0
+бер. 31, 2026 10:42:09 ПП ui.MainFrame addRecord
+INFO: Додано запис: 27.02.25, 4323442.0
+бер. 31, 2026 10:42:28 ПП ui.MainFrame addRecord
+INFO: Додано запис: 11.03.25, 3453.0
+бер. 31, 2026 10:42:30 ПП ui.MainFrame trainModel
+INFO: Модель успішно навчена
+бер. 31, 2026 11:22:46 ПП ui.MainFrame <init>
+INFO: Головне вікно відкрито
+бер. 31, 2026 11:22:46 ПП Main lambda$main$0
+INFO: Програму запущено
+бер. 31, 2026 11:22:54 ПП ui.MainFrame addRecord
+WARNING: Некоректний формат періоду: арп 435
+бер. 31, 2026 11:23:42 ПП ui.MainFrame addRecord
+INFO: Додано запис: Q2 2022, 436.0
+бер. 31, 2026 11:23:53 ПП ui.MainFrame addRecord
+INFO: Додано запис: Q1 2022, 453.0
+бер. 31, 2026 11:24:08 ПП ui.MainFrame addRecord
+WARNING: Некоректний формат періоду: Q4
+бер. 31, 2026 11:24:24 ПП ui.MainFrame addRecord
+INFO: Додано запис: Q4 2022, 2342.0
+бер. 31, 2026 11:24:28 ПП ui.MainFrame trainModel
+INFO: Модель успішно навчена
+бер. 31, 2026 11:31:29 ПП ui.MainFrame <init>
+INFO: Головне вікно відкрито
+бер. 31, 2026 11:31:29 ПП Main lambda$main$0
+INFO: Програму запущено
+бер. 31, 2026 11:31:42 ПП ui.MainFrame addRecord
+INFO: Додано запис: Q3 2022, 53535.0
+бер. 31, 2026 11:31:53 ПП ui.MainFrame addRecord
+INFO: Додано запис: Q1 2022, 543453.0
+бер. 31, 2026 11:31:57 ПП ui.MainFrame trainModel
+SEVERE: Помилка навчання моделі: Для навчання моделі потрібно щонайменше 3 записи.
+бер. 31, 2026 11:32:12 ПП ui.MainFrame addRecord
+INFO: Додано запис: Q2 2022, 345343.0
+бер. 31, 2026 11:32:27 ПП ui.MainFrame addRecord
+INFO: Додано запис: Q1 2023, 4324324.0
+бер. 31, 2026 11:32:28 ПП ui.MainFrame trainModel
+INFO: Модель успішно навчена
