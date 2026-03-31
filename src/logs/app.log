@@ -1,0 +1,48 @@
+бер. 29, 2026 9:31:51 ПП Main lambda$main$0
+INFO: Програму запущено
+бер. 29, 2026 9:32:54 ПП ui.MainFrame trainModel
+SEVERE: Помилка навчання моделі: Для навчання моделі потрібно щонайменше 3 записи.
+бер. 29, 2026 9:33:11 ПП ui.MainFrame addRecord
+INFO: Додано запис: 12, 122244.0
+бер. 29, 2026 9:33:24 ПП ui.MainFrame addRecord
+INFO: Додано запис: 23, 3322.0
+бер. 29, 2026 9:33:25 ПП ui.MainFrame trainModel
+SEVERE: Помилка навчання моделі: Для навчання моделі потрібно щонайменше 3 записи.
+бер. 29, 2026 9:33:33 ПП ui.MainFrame addRecord
+INFO: Додано запис: 32, 35453.0
+бер. 29, 2026 9:33:35 ПП ui.MainFrame trainModel
+INFO: Модель успішно навчена
+бер. 29, 2026 9:34:34 ПП ui.MainFrame saveCsv
+INFO: CSV збережено: C:\Users\vital\Documents\чммч
+бер. 29, 2026 9:36:54 ПП ui.MainFrame addRecord
+INFO: Додано запис: 25-26, 1000000.0
+бер. 29, 2026 9:36:59 ПП ui.MainFrame trainModel
+INFO: Модель успішно навчена
+бер. 29, 2026 9:37:10 ПП ui.MainFrame clearAll
+INFO: Дані очищено
+бер. 29, 2026 9:38:03 ПП Main lambda$main$0
+INFO: Програму запущено
+бер. 29, 2026 9:40:45 ПП ui.MainFrame addRecord
+INFO: Додано запис: 24-25, 6767667.0
+бер. 29, 2026 9:40:54 ПП ui.MainFrame addRecord
+INFO: Додано запис: 36, 543.0
+бер. 29, 2026 9:41:00 ПП ui.MainFrame addRecord
+INFO: Додано запис: 3453, 3455.0
+бер. 29, 2026 9:41:02 ПП ui.MainFrame trainModel
+INFO: Модель успішно навчена
+бер. 29, 2026 9:41:08 ПП ui.MainFrame trainModel
+INFO: Модель успішно навчена
+бер. 29, 2026 9:41:09 ПП ui.MainFrame saveReport
+INFO: Звіт збережено: c:\Users\vital\Desktop\project_cost_forecast_java_fixed\src\reports\report.txt
+бер. 30, 2026 12:45:04 ПП Main lambda$main$0
+INFO: Програму запущено
+бер. 30, 2026 12:45:18 ПП ui.MainFrame addRecord
+INFO: Додано запис: 22-24, 100504.0
+бер. 30, 2026 12:45:36 ПП ui.MainFrame addRecord
+INFO: Додано запис: 23-24, 2438752.0
+бер. 30, 2026 12:45:53 ПП ui.MainFrame addRecord
+INFO: Додано запис: 24-25, 1.4323525E7
+бер. 30, 2026 12:45:57 ПП ui.MainFrame trainModel
+INFO: Модель успішно навчена
+бер. 31, 2026 9:10:44 ПП Main lambda$main$0
+INFO: Програму запущено
