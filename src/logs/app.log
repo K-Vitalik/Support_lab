@@ -142,3 +142,127 @@ INFO: Додано запис: Q2 2022, 345343.0
 INFO: Додано запис: Q1 2023, 4324324.0
 бер. 31, 2026 11:32:28 ПП ui.MainFrame trainModel
 INFO: Модель успішно навчена
+квіт. 01, 2026 12:25:22 ДП ui.MainFrame <init>
+INFO: Головне вікно відкрито
+квіт. 01, 2026 12:25:23 ДП Main lambda$main$0
+INFO: Програму запущено
+квіт. 01, 2026 12:28:55 ДП ui.MainFrame <init>
+INFO: Головне вікно відкрито
+квіт. 01, 2026 12:28:55 ДП Main lambda$main$0
+INFO: Програму запущено
+квіт. 01, 2026 12:30:25 ДП ui.MainFrame addRecord
+INFO: Додано запис: Q1 2025, 1000.0
+квіт. 01, 2026 12:30:39 ДП ui.MainFrame addRecord
+INFO: Додано запис: Q3 2025, 3000.0
+квіт. 01, 2026 12:31:08 ДП ui.MainFrame addRecord
+INFO: Додано запис: Q2 2025, 2050.0
+квіт. 01, 2026 12:31:16 ДП ui.MainFrame trainModel
+INFO: Модель успішно навчена
+квіт. 01, 2026 12:32:02 ДП ui.MainFrame saveCsv
+INFO: CSV збережено: C:\Users\vital\Desktop\тест 1
+квіт. 01, 2026 12:33:38 ДП ui.MainFrame saveReport
+INFO: Звіт збережено: c:\Users\vital\Desktop\частина 1\src\reports\report.txt
+квіт. 01, 2026 12:41:03 ДП ui.MainFrame clearAll
+INFO: Дані очищено
+квіт. 01, 2026 12:41:03 ДП ui.MainFrame fillDemoData
+INFO: Додано демонстраційні дані
+квіт. 01, 2026 12:41:05 ДП ui.MainFrame trainModel
+INFO: Модель успішно навчена
+квіт. 01, 2026 12:41:07 ДП ui.MainFrame clearAll
+INFO: Дані очищено
+квіт. 01, 2026 12:41:07 ДП ui.MainFrame fillDemoData
+INFO: Додано демонстраційні дані
+квіт. 01, 2026 12:41:08 ДП ui.MainFrame clearAll
+INFO: Дані очищено
+квіт. 01, 2026 12:41:08 ДП ui.MainFrame fillDemoData
+INFO: Додано демонстраційні дані
+квіт. 01, 2026 12:41:08 ДП ui.MainFrame clearAll
+INFO: Дані очищено
+квіт. 01, 2026 12:41:08 ДП ui.MainFrame fillDemoData
+INFO: Додано демонстраційні дані
+квіт. 01, 2026 1:04:39 ДП ui.MainFrame <init>
+INFO: Головне вікно відкрито
+квіт. 01, 2026 1:04:39 ДП Main lambda$main$0
+INFO: Програму запущено
+квіт. 01, 2026 1:04:41 ДП ui.MainFrame clearAll
+INFO: Дані очищено
+квіт. 01, 2026 1:04:41 ДП ui.MainFrame fillDemoData
+INFO: Додано демонстраційні дані
+квіт. 01, 2026 1:04:53 ДП ui.MainFrame clearAll
+INFO: Дані очищено
+квіт. 01, 2026 1:04:53 ДП ui.MainFrame fillDemoData
+INFO: Додано демонстраційні дані
+квіт. 01, 2026 1:04:55 ДП ui.MainFrame trainModel
+INFO: Модель успішно навчена
+квіт. 01, 2026 1:05:22 ДП ui.MainFrame clearAll
+INFO: Дані очищено
+квіт. 01, 2026 8:13:46 ДП ui.MainFrame <init>
+INFO: Головне вікно відкрито
+квіт. 01, 2026 8:13:46 ДП Main lambda$main$0
+INFO: Програму запущено
+квіт. 01, 2026 9:07:28 ДП ui.MainFrame <init>
+INFO: Головне вікно відкрито
+квіт. 01, 2026 9:07:29 ДП Main lambda$main$0
+INFO: Програму запущено
+квіт. 01, 2026 9:07:48 ДП ui.MainFrame clearAll
+INFO: Дані очищено
+квіт. 01, 2026 9:07:48 ДП ui.MainFrame loadCsv
+INFO: CSV завантажено: C:\Users\vital\Desktop\тест 1
+квіт. 01, 2026 9:07:52 ДП ui.MainFrame trainModel
+INFO: Модель успішно навчена
+квіт. 01, 2026 9:07:56 ДП ui.MainFrame saveReport
+INFO: Звіт збережено: c:\Users\vital\Desktop\частина 1\src\reports\report.txt
+квіт. 01, 2026 9:08:05 ДП ui.MainFrame clearAll
+INFO: Дані очищено
+квіт. 01, 2026 9:08:05 ДП ui.MainFrame fillDemoData
+INFO: Додано демонстраційні дані
+квіт. 01, 2026 9:08:08 ДП ui.MainFrame trainModel
+INFO: Модель успішно навчена
+трав. 12, 2026 7:38:54 ПП ui.MainFrame <init>
+INFO: Головне вікно відкрито
+трав. 12, 2026 7:38:54 ПП Main lambda$main$0
+INFO: Програму запущено
+трав. 12, 2026 7:50:12 ПП ui.MainFrame <init>
+INFO: Головне вікно відкрито
+трав. 12, 2026 7:50:12 ПП Main lambda$main$0
+INFO: Програму запущено
+трав. 12, 2026 9:13:55 ПП ui.MainFrame <init>
+INFO: Головне вікно відкрито
+трав. 12, 2026 9:13:55 ПП Main lambda$main$0
+INFO: Програму запущено
+трав. 12, 2026 9:30:58 ПП ui.MainFrame <init>
+INFO: Головне вікно відкрито
+трав. 12, 2026 9:30:58 ПП Main lambda$main$0
+INFO: Програму запущено
+трав. 12, 2026 9:58:00 ПП ui.MainFrame <init>
+INFO: Головне вікно відкрито
+трав. 12, 2026 9:58:00 ПП Main lambda$main$0
+INFO: Програму запущено
+трав. 12, 2026 9:58:03 ПП ui.MainFrame exportJson
+WARNING: Спроба експорту JSON без моделі
+трав. 12, 2026 9:58:11 ПП ui.MainFrame clearAll
+INFO: Дані очищено
+трав. 12, 2026 9:58:11 ПП ui.MainFrame fillDemoData
+INFO: Демо дані додано
+трав. 12, 2026 9:58:12 ПП ui.MainFrame exportJson
+WARNING: Спроба експорту JSON без моделі
+трав. 12, 2026 9:58:15 ПП ui.MainFrame trainModel
+INFO: Модель навчена
+трав. 12, 2026 9:58:39 ПП ui.MainFrame exportJson
+INFO: JSON експортовано
+трав. 12, 2026 9:59:13 ПП ui.MainFrame clearAll
+INFO: Дані очищено
+трав. 12, 2026 10:06:50 ПП ui.MainFrame <init>
+INFO: Головне вікно відкрито
+трав. 12, 2026 10:06:50 ПП Main lambda$main$0
+INFO: Програму запущено
+трав. 12, 2026 10:06:53 ПП ui.MainFrame clearAll
+INFO: Дані очищено
+трав. 12, 2026 10:06:53 ПП ui.MainFrame fillDemoData
+INFO: Демо дані додано
+трав. 12, 2026 10:06:54 ПП ui.MainFrame trainModel
+INFO: Модель навчена
+трав. 12, 2026 10:52:37 ПП ui.MainFrame <init>
+INFO: Головне вікно відкрито
+трав. 12, 2026 10:52:37 ПП Main lambda$main$0
+INFO: Програму запущено
